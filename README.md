@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+﻿# EDN UI Registry
 
-## Getting Started
+A collection of reusable UI components built with Next.js, React, Base UI, and Tailwind CSS. This public GitHub repository is configured as a shadcn registry.
 
-First, run the development server:
+## Install components
+
+List the available registry items:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npx shadcn@latest list EDnotSheeran/ui
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Add a component to a project that has shadcn configured:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npx shadcn@latest add EDnotSheeran/ui/button
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Replace `button` with another item name, such as `accordion`, `input-group`, or `sidebar`.
 
-## Learn More
+## Validate the registry
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run registry:validate
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Registry items and their source files are declared in [`registry.json`](./registry.json). The CLI reads this manifest directly from GitHub, so no registry server or generated JSON output is required.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Local development
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm install
+npm run dev
+```

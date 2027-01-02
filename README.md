@@ -32,3 +32,23 @@ Registry items and their source files are declared in [`registry.json`](./regist
 npm install
 npm run dev
 ```
+
+## Component development and tests
+
+Start Storybook to browse the component stories:
+
+```bash
+npm run storybook
+```
+
+Run the Storybook stories as browser tests with Vitest and Playwright:
+
+```bash
+npm run test:storybook
+```
+
+Build a static Storybook site:
+
+```bash
+npm run build-storybook
+```

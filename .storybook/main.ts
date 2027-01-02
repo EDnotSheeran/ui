@@ -1,0 +1,19 @@
+import { defineMain } from "@storybook/nextjs-vite/node";
+import tailwindcss from "@tailwindcss/vite";
+
+export default defineMain({
+  stories: ["../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
+  addons: [
+    "@chromatic-com/storybook",
+    "@storybook/addon-vitest",
+    "@storybook/addon-a11y",
+    "@storybook/addon-docs",
+  ],
+  framework: "@storybook/nextjs-vite",
+  staticDirs: ["../public"],
+  async viteFinal(config) {
+    config.plugins ??= [];
+    config.plugins.push(tailwindcss());
+    return config;
+  },
+});
